@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Luxury AR digital menu demo for premium restaurant experiences." />
+    <title>Augmented Dining Experience</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <script
+      type="module"
+      src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
+    ></script>
+  </head>
+  <body>
+    <header class="hero" id="top">
+      <div class="hero__inner container fade-in">
+        <p class="brand-kicker">Signature Preview</p>
+        <h1>Augmented Dining Experience</h1>
+        <p class="hero__tagline">
+          A refined digital presentation of our chef’s curated selections, designed for immersive table-side exploration.
+        </p>
+        <div class="hero__divider" aria-hidden="true"></div>
+        <a class="btn btn--primary" href="#menu">Explore in AR</a>
+      </div>
+    </header>
+
+    <main id="menu" class="menu container" aria-label="AR menu showcase">
+      <article class="dish-card fade-in" aria-labelledby="burger-title">
+        <div class="dish-card__copy">
+          <h2 id="burger-title">Wagyu Signature Burger</h2>
+          <p>
+            Hand-ground wagyu, aged cheddar, and truffle aioli layered on a toasted brioche bun for a balanced, elegant finish.
+          </p>
+        </div>
+        <div class="dish-card__viewer-wrap">
+          <model-viewer
+            class="dish-viewer"
+            src="burger.glb"
+            ios-src="burger.usdz"
+            alt="3D model of a premium wagyu burger"
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            camera-controls
+            loading="lazy"
+            reveal="auto"
+            shadow-intensity="0.35"
+            exposure="0.95"
+            interaction-prompt="none"
+          >
+            <button class="btn btn--ar" slot="ar-button" aria-label="View burger in augmented reality">
+              View in AR
+            </button>
+            <div class="viewer-loader" slot="poster">
+              <span></span>
+              <p>Loading model…</p>
+            </div>
+          </model-viewer>
+        </div>
+      </article>
+
+      <article class="dish-card fade-in" aria-labelledby="steak-title">
+        <div class="dish-card__copy">
+          <h2 id="steak-title">Charcoal-Aged Steak</h2>
+          <p>
+            Prime cut, dry-aged to deepen character served with fries, then finished over open flame with herb butter and sea-salt crystals.
+          </p>
+        </div>
+        <div class="dish-card__viewer-wrap">
+          <model-viewer
+            class="dish-viewer"
+            src="steak.glb"
+            ios-src="steak.usdz"
+            alt="3D model of a plated premium steak"
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            camera-controls
+            loading="lazy"
+            reveal="auto"
+            shadow-intensity="0.35"
+            exposure="0.95"
+            interaction-prompt="none"
+          >
+            <button class="btn btn--ar" slot="ar-button" aria-label="View steak in augmented reality">
+              View in AR
+            </button>
+            <div class="viewer-loader" slot="poster">
+              <span></span>
+              <p>Loading model…</p>
+            </div>
+          </model-viewer>
+        </div>
+      </article>
+
+      <article class="dish-card fade-in" aria-labelledby="dessert-title">
+        <div class="dish-card__copy">
+          <h2 id="dessert-title">Dulche de Leche Delight</h2>
+          <p>
+            A decadent blend of caramelized milk, layered with crisp pastry and a hint of sea salt, finished with a dusting of cocoa.
+          </p>
+        </div>
+        <div class="dish-card__viewer-wrap">
+          <model-viewer
+            class="dish-viewer"
+            src="dessert.glb"
+            ios-src="dessert.usdz"
+            alt="3D model of a refined plated dessert"
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            camera-controls
+            loading="lazy"
+            reveal="auto"
+            shadow-intensity="0.35"
+            exposure="0.95"
+            interaction-prompt="none"
+          >
+            <button class="btn btn--ar" slot="ar-button" aria-label="View dessert in augmented reality">
+              View in AR
+            </button>
+            <div class="viewer-loader" slot="poster">
+              <span></span>
+              <p>Loading model…</p>
+            </div>
+          </model-viewer>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer container fade-in">
+      <p>Fine dining concept demo • AR-ready for iPhone Safari and Android Chrome</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
